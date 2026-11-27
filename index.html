@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Lost &amp; Found</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎒 Campus Lost &amp; Found</h1>
+  <div id="userbar" hidden><span id="who"></span><button id="logout" class="ghost">Sign out</button></div>
+</header>
+<main>
+  <section id="auth">
+    <div class="card narrow">
+      <h2 id="authTitle">Sign in</h2>
+      <p id="domainHint" class="muted"></p>
+      <input id="email" type="email" placeholder="College email" autocomplete="email">
+      <input id="password" type="password" placeholder="Password (8+ chars, with a number)" autocomplete="current-password">
+      <input id="code" placeholder="6-digit code from your email" hidden>
+      <button id="authBtn">Sign in</button>
+      <p class="muted"><a href="#" id="toggleAuth">New here? Create an account</a></p>
+      <p id="authMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <section id="app" hidden>
+    <nav>
+      <button class="tabbtn active" data-tab="browse">Browse</button>
+      <button class="tabbtn" data-tab="report">Report item</button>
+      <button class="tabbtn" data-tab="mine">My posts</button>
+    </nav>
+
+    <div id="browse" class="tab">
+      <div class="filters">
+        <input id="q" placeholder="Search: bottle, black wallet, library...">
+        <select id="typeFilter">
+          <option value="">Lost &amp; Found</option>
+          <option value="LOST">Lost</option>
+          <option value="FOUND">Found</option>
+        </select>
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="grid" class="grid"></div>
+    </div>
+
+    <div id="report" class="tab" hidden>
+      <form id="reportForm" class="card narrow">
+        <h2>Report an item</h2>
+        <div class="radios">
+          <label><input type="radio" name="type" value="LOST" checked> I lost something</label>
+          <label><input type="radio" name="type" value="FOUND"> I found something</label>
+        </div>
+        <input name="title" placeholder="What is it? (e.g. Black water bottle)" maxlength="80" required>
+        <textarea name="description" placeholder="Colour, brand, marks, what's inside..." maxlength="500"></textarea>
+        <input name="location" placeholder="Where? (e.g. Library, Block B canteen)" maxlength="100">
+        <select name="category" id="category"></select>
+        <input name="secretDetail" id="secretDetail" placeholder="Hidden detail only the owner would know (kept private)" maxlength="200" hidden>
+        <label class="muted">Photo (optional - AI auto-tags it)</label>
+        <input name="photo" type="file" accept="image/*">
+        <button type="submit" id="submitBtn">Post</button>
+        <p id="reportMsg" class="msg"></p>
+      </form>
+    </div>
+
+    <div id="mine" class="tab" hidden><div id="myGrid" class="grid"></div></div>
+  </section>
+</main>
+
+<dialog id="contactDlg">
+  <h3>Message the poster</h3>
+  <p class="muted">Your email is shared with them so they can reply.</p>
+  <textarea id="contactMsg" placeholder="Describe the item / say where to meet..." maxlength="500"></textarea>
+  <div class="row"><button id="sendContact">Send</button><button id="cancelContact" class="ghost">Cancel</button></div>
+  <p id="contactStatus" class="msg"></p>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
